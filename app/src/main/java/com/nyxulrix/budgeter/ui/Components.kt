@@ -55,6 +55,12 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -202,6 +208,8 @@ fun PixelField(
     placeholder: String = "",
     singleLine: Boolean = true,
     error: String? = null,
+    onSubmit: (() -> Unit)? = null, // Enter / the keyboard's Done key
+    focus: FocusRequester? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
     Column(modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -211,8 +219,11 @@ fun PixelField(
             singleLine = singleLine,
             textStyle = Type.body,
             cursorBrush = SolidColor(Px.orange),
-            keyboardOptions = KeyboardOptions(keyboardType = keyboard),
+            keyboardOptions = KeyboardOptions(keyboardType = keyboard, imeAction = if (onSubmit != null) ImeAction.Done else ImeAction.Default),
+            keyboardActions = KeyboardActions(onDone = { onSubmit?.invoke() }),
+            visualTransformation = if (keyboard == KeyboardType.Password) PasswordVisualTransformation() else VisualTransformation.None,
             modifier = Modifier.fillMaxWidth()
+                .then(if (focus != null) Modifier.focusRequester(focus) else Modifier)
                 .onFocusChanged { focused = it.isFocused }
                 .then(if (focused) Modifier.pixelShadow(3.dp) else Modifier)
                 .frame(border = if (error != null) Px.red else if (focused) Px.orange else Px.brown)

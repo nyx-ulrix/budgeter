@@ -206,6 +206,9 @@ fun MealDialog(st: AppState, meal: Meal, onDone: () -> Unit) {
     var note by remember { mutableStateOf<String?>(null) }
     var err by remember { mutableStateOf<String?>(null) }
     val ai = remember { Ai.active(ctx) }
+    var asking by remember { mutableStateOf<((com.nyxulrix.budgeter.ai.Provider) -> Unit)?>(null) }
+    // Runs [f] with a login that has a key, asking for one first if needed.
+    fun withAi(f: (com.nyxulrix.budgeter.ai.Provider) -> Unit) { readyAi(ctx)?.let(f) ?: run { asking = f } }
     val shown = if (all) MACROS.map { it.key } else st.macros.tracked
     val bad = values.filter { (_, v) -> v.isNotBlank() && num(v) == null }.keys
     val n = num(amount)
@@ -233,9 +236,8 @@ fun MealDialog(st: AppState, meal: Meal, onDone: () -> Unit) {
         }
         PixelButton(if (all) "Only what I track" else "All nutrients", { all = !all }, Modifier.fillMaxWidth(), kind = Kind.SECONDARY)
         Rule()
-        if (ai == null) Small("Set up AI in Profile (the same one that reads receipts) to look up macros.")
-        else {
-            Label("Look up with AI (${ai.label})")
+        run {
+            Label(if (ai != null) "Look up with AI (${ai.label})" else "Look up with AI")
             PixelField(query, { query = it }, "", placeholder = name.trim().ifEmpty { "Whey protein, flat white, rice" })
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PixelField(amount, { amount = it }, "Amount eaten", Modifier.weight(1f), keyboard = KeyboardType.Decimal, error = if (n == null || n <= 0) "Enter an amount" else null)
@@ -248,7 +250,7 @@ fun MealDialog(st: AppState, meal: Meal, onDone: () -> Unit) {
                 }, Modifier.weight(1.4f))
             }
             PixelButton(if (busy == "look") "Looking up…" else "Look up", {
-                run("look") { hits = Food.lookup(ctx, ai, query.trim().ifEmpty { name.trim() }) }
+                withAi { p -> run("look") { hits = Food.lookup(ctx, p, query.trim().ifEmpty { name.trim() }) } }
             }, Modifier.fillMaxWidth(), kind = Kind.SECONDARY, enabled = busy == null && (query.isNotBlank() || name.isNotBlank()))
             if (hits?.isEmpty() == true) Small("No matches. Try other words.")
             hits?.forEach { h ->
@@ -267,12 +269,13 @@ fun MealDialog(st: AppState, meal: Meal, onDone: () -> Unit) {
                 }
             }
             PixelButton(if (busy == "ai") "Asking AI…" else "Fill all from the name", {
-                run("ai") { val m = Food.aiMacros(ctx, ai, name.trim()); values.clear(); values.putAll(toText(m)); note = "Filled by AI: check the numbers." }
+                withAi { p -> run("ai") { val m = Food.aiMacros(ctx, p, name.trim()); values.clear(); values.putAll(toText(m)); note = "Filled by AI: check the numbers." } }
             }, Modifier.fillMaxWidth(), kind = Kind.SECONDARY, enabled = busy == null && name.isNotBlank())
             Small("Look up adds a matching food per amount (tap several to build a recipe). Fill all estimates the whole name, e.g. \"2 eggs and toast\". Each uses one AI request.")
         }
         note?.let { Small(it, color = Px.green) }
         err?.let { Small("! $it", color = Px.red) }
+        asking?.let { f -> AiKeyDialog { p -> asking = null; if (p != null) f(p) } }
         Rule()
         PixelButton("Save", {
             App.store.saveMeal(meal.copy(name = name.trim(), date = date.toString(), macros = numbers(values))); onDone()
