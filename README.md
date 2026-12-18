@@ -4,9 +4,40 @@ Pixel-art Android budget planner for one person. Set a monthly budget and a savi
 
 There's also a web version, [Budgeter Web](https://github.com/nyx-ulrix/budgeter-web), at https://app.budgeter.liewjiaen.com. With Google Sheets sync on in both, the phone and the web app share everything: expenses, budget, planned purchases, trips, categories and settings.
 
+**[Download the latest APK](https://github.com/nyx-ulrix/budgeter/releases/latest)** · [Web app](https://app.budgeter.liewjiaen.com)
+
+![Budgeter on Android](docs/media/budgeter-android-demo.gif)
+
+> **Skills demonstrated:** Kotlin, Jetpack Compose, Glance app widgets, CameraX + ML Kit text recognition, kotlinx.serialization, WorkManager, Android Keystore, Gradle (Kotlin DSL) with signed releases from GitHub Actions. Domain logic as pure, unit-tested Kotlin (daily budget replay, bill splitting, receipt parsing) mirrored line for line in a TypeScript web app; two-way sync through the Google Sheets API; Firebase Auth + Firestore REST for a shared budget; LLM receipt reading with bring-your-own keys.
+
 Plan and decisions: [PLAN.md](PLAN.md). Art list: [docs/GRAPHICS.md](docs/GRAPHICS.md). Sheets setup: [docs/google-setup.md](docs/google-setup.md).
 
+**Docs:** [Tutorials and how-to guides](docs/tutorials.md) · [Reference](docs/reference.md) · [Troubleshooting and FAQ](docs/troubleshooting.md)
+
+## Features and tech stack
+
+| Feature | How |
+|---|---|
+| Today's budget with carry-over, pace, savings target, "in the bank" check | `core/Budget.kt` replays the month day by day |
+| Receipt scanning and per-item split with service charge and GST | CameraX → your AI provider (photo) or ML Kit on-device OCR → `core/ReceiptText.kt`; `core/Split.kt` |
+| Trips, planned purchases, foreign currency | Plan lines (`TRIP_FUND`, `RESERVE`), daily rates from open.er-api.com |
+| Macros with AI look-up, presets and reports | `ai/Food.kt`, `core/Macros.kt`; an "AI key needed" popup appears in place when no key is saved |
+| Shared date budget with a partner | Firebase Auth `signInWithIdp` + Firestore REST (`date/DateClient.kt`) |
+| Phone ↔ web sync | Google Sheets `_sync` tab, last writer wins per record (`sync/Sheets.kt`, `data/Records.kt`) |
+| Three home-screen widgets | Glance (`widget/`) |
+| Self-updating APK | GitHub Releases check + download |
+
+Stack: Kotlin 2, Jetpack Compose (Material 3 base, custom pixel components), Glance, CameraX, ML Kit, WorkManager, kotlinx.serialization, JUnit. Min SDK 26, target 36.
+
 ## Screenshots
+
+| Home | Month in numbers | Transactions | Budget | Macros | AI key popup |
+|---|---|---|---|---|---|
+| ![Home](docs/media/android-01-home.png) | ![Month](docs/media/android-02-home-scrolled.png) | ![Transactions](docs/media/android-03-transactions.png) | ![Budget](docs/media/android-04-budget.png) | ![Macros](docs/media/android-05-macros.png) | ![AI key](docs/media/android-07-ai-key-popup.png) |
+
+Walkthrough video: [docs/media/budgeter-android-demo.mp4](docs/media/budgeter-android-demo.mp4) (made-up demo data, the same state file the web app's screenshots use, and both apps show the same numbers).
+
+More screens:
 
 | Home | Month in numbers | Budget | Transactions |
 |---|---|---|---|
