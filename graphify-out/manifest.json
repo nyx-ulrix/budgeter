@@ -1,482 +1,467 @@
 {
   "app/build.gradle.kts": {
-    "mtime": 1793088597.263362,
-    "seen": 1793089241.0362995,
-    "ast_hash": "1d0a6c3f5519679e2cf289dc64c624ed",
-    "semantic_hash": "1d0a6c3f5519679e2cf289dc64c624ed"
+    "mtime": 1797551079.9311757,
+    "ast_hash": "065ad16166bbf038dbddeb3f96c7e5d5",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/App.kt": {
-    "mtime": 1793088597.2638779,
-    "seen": 1793089241.0363047,
-    "ast_hash": "de7b6e81eaf6cbf70e21504c92eefa13",
-    "semantic_hash": "de7b6e81eaf6cbf70e21504c92eefa13"
+    "mtime": 1797522050.6490364,
+    "ast_hash": "1d89ca44040be193894c205e2baf0e07",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/MainActivity.kt": {
-    "mtime": 1794329387.440292,
-    "seen": 1794329898.391986,
-    "ast_hash": "fa4b320329604533ba17399c34b31142",
+    "mtime": 1797522050.6500502,
+    "ast_hash": "e3f1cc5d5bb6fab32f3d03ba6c136c43",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ai/Ai.kt": {
-    "mtime": 1793088597.2639587,
-    "seen": 1793089241.0363104,
-    "ast_hash": "019e8266558c89a6052029f4e5a3ef2b",
-    "semantic_hash": "019e8266558c89a6052029f4e5a3ef2b"
+    "mtime": 1797522050.6520655,
+    "ast_hash": "59b029018fff2976a485667017168d29",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ai/OpenRouterLogin.kt": {
-    "mtime": 1793088597.264129,
-    "seen": 1793089241.0363152,
-    "ast_hash": "bc45bc2538f86a8bf6fd997dc2682f47",
+    "mtime": 1797522050.6531398,
+    "ast_hash": "ab35a757286814412a1145cccfdc453d",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/core/Budget.kt": {
-    "mtime": 1794328605.9848056,
-    "seen": 1794328681.5532084,
-    "ast_hash": "40f8ebcb418140f5b7103430e3a5a636",
+    "mtime": 1797522050.655354,
+    "ast_hash": "471aeae1f10871136acb0cbe03207305",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/core/Money.kt": {
-    "mtime": 1793088597.2642894,
-    "seen": 1793089241.0363238,
-    "ast_hash": "3872d6837be5531bdda497c0110924ae",
+    "mtime": 1797522050.6575346,
+    "ast_hash": "2ad647bbe8263b63b5276132a99cdccb",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/core/Receipt.kt": {
-    "mtime": 1793088597.2642894,
-    "seen": 1793089241.036326,
-    "ast_hash": "d8c31ebbc6078f2536a463983a31b98e",
+    "mtime": 1797522050.658542,
+    "ast_hash": "7a09c7f464ad0c9b54e93c6edebcfd94",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/core/ReceiptText.kt": {
-    "mtime": 1793088597.2642894,
-    "seen": 1793089241.036328,
-    "ast_hash": "9cd3aeee914405ce90a9cf2363e3487e",
+    "mtime": 1797522050.658542,
+    "ast_hash": "b0aac73ebb0913b7b13a6edb0d678758",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/core/Split.kt": {
-    "mtime": 1793088597.2642894,
-    "seen": 1793089241.0363305,
-    "ast_hash": "6c6713a834eef014965089fd3b3e1f22",
+    "mtime": 1797522050.6600487,
+    "ast_hash": "c3386046af469e2e123c8536969ff7f0",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/data/Actions.kt": {
-    "mtime": 1794329393.0217977,
-    "seen": 1794329898.392003,
-    "ast_hash": "3556ca5653ec9216dcdcfe5d5f8f6dca",
+    "mtime": 1797522050.66206,
+    "ast_hash": "a632cbf2a4c257d2cbd4587f3229cc01",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/data/Countries.kt": {
-    "mtime": 1793088597.2645717,
-    "seen": 1793089241.036339,
-    "ast_hash": "ce262c89b43a68a5da44db753d13b308",
-    "semantic_hash": "ce262c89b43a68a5da44db753d13b308"
+    "mtime": 1797522050.6630654,
+    "ast_hash": "d662a27d758599d71713143f78eaa7bf",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/data/Ledger.kt": {
-    "mtime": 1794329387.4398866,
-    "seen": 1794329898.392006,
-    "ast_hash": "638df3a747228fcc172c7292f5c853f6",
+    "mtime": 1797522050.6630654,
+    "ast_hash": "8f92ba52128153209520119e87bea69f",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/data/Rates.kt": {
-    "mtime": 1793088597.2645717,
-    "seen": 1793089241.0363426,
-    "ast_hash": "2844d838228344d45ad92c1ecaece95a",
+    "mtime": 1797522050.6656818,
+    "ast_hash": "8a30b484d1d7bf75be481e9f4084cd53",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/data/State.kt": {
-    "mtime": 1794098675.016695,
-    "seen": 1794099119.1904395,
-    "ast_hash": "a9f69b2dca4c27f96d59d03684b9ceb3",
+    "mtime": 1797522050.6680362,
+    "ast_hash": "22e4f3a13f39ea1f05819a92ae1c3f54",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/data/Store.kt": {
-    "mtime": 1793088597.2645717,
-    "seen": 1793089241.0363483,
-    "ast_hash": "191a5f39db4258e2d729b9b824ce6eb6",
+    "mtime": 1797522050.6690376,
+    "ast_hash": "bf4cce675fcfe052cc02fc963bf97b3c",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ocr/Scanner.kt": {
-    "mtime": 1793088597.2645717,
-    "seen": 1793089241.0363524,
-    "ast_hash": "cec5c679550092da761d07f363e4c83a",
+    "mtime": 1797522050.671482,
+    "ast_hash": "3c36b16a224e596e2cf58a0a7ba7fa92",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/sync/Sheets.kt": {
-    "mtime": 1793088597.2645717,
-    "seen": 1793089241.036354,
-    "ast_hash": "7174d25e39c92933415e7058fc02c17f",
+    "mtime": 1797522050.671482,
+    "ast_hash": "8396d386554051b7b1d1c979e31a0e20",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/BudgetScreen.kt": {
-    "mtime": 1794098675.0276763,
-    "seen": 1794099119.1904457,
-    "ast_hash": "74d4fafb756a005cecc11893e06b6614",
+    "mtime": 1797522050.672974,
+    "ast_hash": "7807d99570a8277d974bd4c837c26512",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/CompactScreen.kt": {
-    "mtime": 1793088597.2651916,
-    "seen": 1793089241.0363603,
-    "ast_hash": "c417c02dce10aeced0b3ac862b708817",
+    "mtime": 1797522050.6741135,
+    "ast_hash": "00c4d5ea177ac98553edc86bae4ba239",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/Components.kt": {
-    "mtime": 1793088597.2651916,
-    "seen": 1793089241.036362,
-    "ast_hash": "5fd18ca88771f4a26875521ae73a2f73",
+    "mtime": 1797550787.041384,
+    "ast_hash": "73d48ddd382da2a38329f18643841ca3",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/ExpenseScreen.kt": {
-    "mtime": 1793499951.3718877,
-    "seen": 1793499981.3235483,
-    "ast_hash": "4604d2aa02df1495603653d2e54fc386",
+    "mtime": 1797522050.6768632,
+    "ast_hash": "75432e38650df53761fbedfbb8334d50",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/HomeScreen.kt": {
-    "mtime": 1794329122.9883268,
-    "seen": 1794329898.3920228,
-    "ast_hash": "69bd3a8bf678a238e13de97b9b4dc128",
+    "mtime": 1797522050.6778648,
+    "ast_hash": "fc4792b43db562a6290b8d3885cd8b01",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/PlannedScreen.kt": {
-    "mtime": 1793088597.2651916,
-    "seen": 1793089241.0363715,
-    "ast_hash": "e105c5edecb9023cad65dc5ea8e6e513",
+    "mtime": 1797522050.6798637,
+    "ast_hash": "a76fe77660dfe756d94fa20a1b0f3037",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/ProfileScreen.kt": {
-    "mtime": 1793088597.2651916,
-    "seen": 1793089241.036373,
-    "ast_hash": "e133ed851c22ed8e2dd5f511d67d53e2",
+    "mtime": 1797522050.6798637,
+    "ast_hash": "94c23d6c92b52e4dab4350a876e723fc",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/Root.kt": {
-    "mtime": 1793088597.2651916,
-    "seen": 1793089241.036375,
-    "ast_hash": "212eb13a490c298ac6c0565bc16c1e7b",
+    "mtime": 1797522050.6812444,
+    "ast_hash": "4c83e12aad7f0ba3a56070743eeed216",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/SetupScreen.kt": {
-    "mtime": 1793088597.2651916,
-    "seen": 1793089241.0363765,
-    "ast_hash": "af9ccf331518256b97652633c968d64e",
+    "mtime": 1797522050.6812444,
+    "ast_hash": "70fa2cdcf49f8536e116902983ee7785",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/Theme.kt": {
-    "mtime": 1793088597.2651916,
-    "seen": 1793089241.0363781,
-    "ast_hash": "29bd648dd2f488efc2dfdbf16a2b8dbb",
+    "mtime": 1797522050.6822507,
+    "ast_hash": "832622fa3270d5bc5ee6ba8baa923397",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/TxnsScreen.kt": {
-    "mtime": 1793499358.776422,
-    "seen": 1793499981.3235598,
-    "ast_hash": "1014d8133d7144da5a0cad74ae8bacfa",
+    "mtime": 1797522050.6837626,
+    "ast_hash": "ea83bfcb66ba9820930587b4481860b6",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/widget/Widgets.kt": {
-    "mtime": 1793088597.2663982,
-    "seen": 1793089241.0363889,
-    "ast_hash": "3427835f2530bb2d1649a9a989556ffc",
+    "mtime": 1797522050.6873207,
+    "ast_hash": "9171c39421094191ea1cb41cc75b6886",
     "semantic_hash": ""
   },
   "app/src/test/java/com/nyxulrix/budgeter/core/CoreTest.kt": {
-    "mtime": 1794328605.984921,
-    "seen": 1794328681.553254,
-    "ast_hash": "c003cca696f2ee45560b53ece18fe9b8",
+    "mtime": 1797522050.7176056,
+    "ast_hash": "c56df72fdcc274e338dfe9f3d5c428e9",
     "semantic_hash": ""
   },
   "app/src/test/java/com/nyxulrix/budgeter/data/LedgerTest.kt": {
-    "mtime": 1794329403.3585272,
-    "seen": 1794329898.3920424,
-    "ast_hash": "2909d043a2bbf84afe6ec23daa99b976",
+    "mtime": 1797522050.7192187,
+    "ast_hash": "3c7f8b7ebc4643546a07407d5a5039c2",
     "semantic_hash": ""
   },
   "build.gradle.kts": {
-    "mtime": 1793088597.2684188,
-    "seen": 1793089241.0364034,
-    "ast_hash": "20073f619347aa61ab96476314f31a8e",
-    "semantic_hash": "20073f619347aa61ab96476314f31a8e"
+    "mtime": 1797522050.7237988,
+    "ast_hash": "83eb7269cbbae96f8321b5384736ad8a",
+    "semantic_hash": ""
   },
   "gradlew": {
-    "mtime": 1793088597.2735515,
-    "seen": 1793089241.0364072,
+    "mtime": 1797522050.7557373,
     "ast_hash": "794669d78aef1dd5c7d889ef618b311a",
     "semantic_hash": "794669d78aef1dd5c7d889ef618b311a"
   },
   "settings.gradle.kts": {
-    "mtime": 1793088597.277041,
-    "seen": 1793089241.0364094,
-    "ast_hash": "fac4bfa88c659399d0f31c3c8440a854",
-    "semantic_hash": "fac4bfa88c659399d0f31c3c8440a854"
+    "mtime": 1797522050.7779765,
+    "ast_hash": "2cd2989f062052f1157c4c08c5862255",
+    "semantic_hash": ""
   },
   "CREDITS.md": {
-    "mtime": 1793088597.263362,
-    "seen": 1793089241.0364108,
-    "ast_hash": "e04805842dd4ad64528bd817b557f81f",
-    "semantic_hash": "e04805842dd4ad64528bd817b557f81f"
+    "mtime": 1797522050.6375754,
+    "ast_hash": "f8bafea2e85077bde9fe363cbbc14d2c",
+    "semantic_hash": ""
   },
   "PLAN.md": {
-    "mtime": 1794329413.1154506,
-    "seen": 1794329898.3920546,
-    "ast_hash": "1cefe5b589cfa094686fcafd3cae8204",
+    "mtime": 1797522050.638575,
+    "ast_hash": "0c3d5f53f49b402b23f8af4f7b2d967b",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1793497657.4445562,
-    "seen": 1793497666.5458724,
-    "ast_hash": "0b8c30f0943281e9ef9675d3612986e2",
+    "mtime": 1797560518.5079627,
+    "ast_hash": "a55eb903db5e28798409b608a454df4a",
     "semantic_hash": ""
   },
   "docs/GRAPHICS.md": {
-    "mtime": 1793088597.2685547,
-    "seen": 1793089241.0364158,
-    "ast_hash": "b399319d42f2f9472c44c316943e6b8f",
-    "semantic_hash": "b399319d42f2f9472c44c316943e6b8f"
+    "mtime": 1797522050.7258055,
+    "ast_hash": "ca9d76ddc9a5613e47f3efbe0e0212c6",
+    "semantic_hash": ""
   },
   "docs/google-setup.md": {
-    "mtime": 1793088597.2685547,
-    "seen": 1793089241.0364175,
-    "ast_hash": "eb574eb0fbbeda4f90419df57d4478bc",
-    "semantic_hash": "eb574eb0fbbeda4f90419df57d4478bc"
+    "mtime": 1797522050.726805,
+    "ast_hash": "b9fdefb183fccda1d3bcc30dbf32b4f6",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/CameraScreen.kt": {
-    "mtime": 1793088597.2651916,
-    "seen": 1793089241.0363579,
-    "ast_hash": "6c31a8c085ae2bb7a8c19f8aeec73bd4",
+    "mtime": 1797522050.6741135,
+    "ast_hash": "ee758f806edfb6c9eae019223d6e99f8",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/MonthBar.kt": {
-    "mtime": 1793088597.2651916,
-    "seen": 1793089241.0363703,
-    "ast_hash": "a53b7c8a6e360d94179ad075833d8aaf",
+    "mtime": 1797522050.6786547,
+    "ast_hash": "5bdd2ec8d23a2adfcb3edb19b2af684b",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/TripScreen.kt": {
-    "mtime": 1793088597.2651916,
-    "seen": 1793089241.0363796,
-    "ast_hash": "75b4ce387ec49735398c6c16494757f4",
+    "mtime": 1797522050.6837626,
+    "ast_hash": "4dc8a905163f78bfc3118c846f40cc06",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/UpdateUi.kt": {
-    "mtime": 1793088597.2651916,
-    "seen": 1793089241.0363832,
-    "ast_hash": "27d9b8c390f102928d95d67fd24ccfab",
-    "semantic_hash": "27d9b8c390f102928d95d67fd24ccfab"
+    "mtime": 1797522050.6847682,
+    "ast_hash": "600b65955a9c5cf8e169b55b0a310063",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/update/Updater.kt": {
-    "mtime": 1793088597.2651916,
-    "seen": 1793089241.036385,
-    "ast_hash": "290db816590c6fba07a2bb1c4ca9d907",
+    "mtime": 1797522050.6847682,
+    "ast_hash": "08c664276d5df20f54e1245d8c5fbdc1",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/widget/WidgetArt.kt": {
-    "mtime": 1793088597.2651916,
-    "seen": 1793089241.0363865,
-    "ast_hash": "437cdfca5fff273590e97bc3b90dc134",
+    "mtime": 1797522050.6862411,
+    "ast_hash": "977323c2f041c2d9f0c57157cfffaf2a",
     "semantic_hash": ""
   },
   "app/src/test/java/com/nyxulrix/budgeter/update/UpdaterTest.kt": {
-    "mtime": 1793088597.2684188,
-    "seen": 1793089241.0364017,
-    "ast_hash": "4bd4eb6edcdc96df3b02917ac6e32ba1",
-    "semantic_hash": "4bd4eb6edcdc96df3b02917ac6e32ba1"
+    "mtime": 1797522050.7237988,
+    "ast_hash": "149a8e195d6d3a749343b09e40a3b133",
+    "semantic_hash": ""
   },
   ".github/workflows/release.yml": {
-    "mtime": 1793088597.263362,
-    "seen": 1793089241.0362906,
-    "ast_hash": "9d7e3b2aff3274036f5ec3f5f313f9be",
+    "mtime": 1797522050.636576,
+    "ast_hash": "3646d4bb2972d314140447d944832e4c",
     "semantic_hash": ""
   },
   "docs/index.html": {
-    "mtime": 1793088597.2685547,
-    "seen": 1793089241.0364194,
-    "ast_hash": "1e368a1a4ec716c97a6c0e5c42155f1d",
+    "mtime": 1797522050.7282267,
+    "ast_hash": "a67f56e8beb024e6d3f0cdb63db3ef32",
     "semantic_hash": ""
   },
   "docs/privacy.html": {
-    "mtime": 1793088597.2685547,
-    "seen": 1793089241.036421,
-    "ast_hash": "2220d0359e305482d5604167b86c3b36",
+    "mtime": 1797522050.7307875,
+    "ast_hash": "3e866a226c3c0b049cc0bb582bf39515",
     "semantic_hash": ""
   },
   "app/src/main/res/drawable-nodpi/icon_airplane.png": {
-    "mtime": 1793088597.2664645,
-    "seen": 1793089241.0364244,
+    "mtime": 1797522050.6898494,
     "ast_hash": "a1060b2bb22e585a6220e16ead74d9a2",
     "semantic_hash": ""
   },
   "app/src/main/res/drawable-nodpi/icon_camera.png": {
-    "mtime": 1793088597.2664645,
-    "seen": 1793089241.036426,
+    "mtime": 1797522050.6913807,
     "ast_hash": "27be3e802df7ea793c962c16909eeed5",
     "semantic_hash": ""
   },
   "app/src/main/res/drawable-nodpi/icon_coin.png": {
-    "mtime": 1793088597.2664645,
-    "seen": 1793089241.036428,
+    "mtime": 1797522050.6913807,
     "ast_hash": "23551f89df32f93c458bcdd4b4d33c23",
     "semantic_hash": ""
   },
   "app/src/main/res/drawable-nodpi/icon_heart.png": {
-    "mtime": 1793088597.2664645,
-    "seen": 1793089241.03643,
+    "mtime": 1797522050.692379,
     "ast_hash": "ebdeb2feaac893addbfdfea478e7d092",
     "semantic_hash": ""
   },
   "app/src/main/res/drawable-nodpi/icon_money_bag.png": {
-    "mtime": 1793088597.2664645,
-    "seen": 1793089241.0364313,
+    "mtime": 1797522050.692379,
     "ast_hash": "4d64785d3f1141be6f681e8adca4699f",
     "semantic_hash": ""
   },
   "app/src/main/res/drawable-nodpi/icon_receipt.png": {
-    "mtime": 1793088597.2664645,
-    "seen": 1793089241.0364332,
+    "mtime": 1797522050.6937997,
     "ast_hash": "7460f030a92b0557d4d1045b04bbe692",
     "semantic_hash": ""
   },
   "app/src/main/res/drawable-nodpi/icon_star.png": {
-    "mtime": 1793088597.2664645,
-    "seen": 1793089241.0364351,
+    "mtime": 1797522050.6941185,
     "ast_hash": "b3994cb6a3de5e69d1fc5289e9edface",
     "semantic_hash": ""
   },
   "app/src/main/res/drawable-nodpi/icon_suitcase.png": {
-    "mtime": 1793088597.2664645,
-    "seen": 1793089241.0364375,
+    "mtime": 1797522050.695221,
     "ast_hash": "03816fb7a5573c17cba6edf047252ddf",
     "semantic_hash": ""
   },
   "docs/screenshots/01-home.png": {
-    "mtime": 1793088597.2685547,
-    "seen": 1793089241.0364392,
+    "mtime": 1797522050.7342947,
     "ast_hash": "bd1cd0a7a2912b7311eb25f96375e2f6",
     "semantic_hash": ""
   },
   "docs/screenshots/02-month-details.png": {
-    "mtime": 1793088597.2692761,
-    "seen": 1793089241.0364413,
+    "mtime": 1797522050.7366893,
     "ast_hash": "9f595cfae2df80bc2abb7e7542ca98a2",
     "semantic_hash": ""
   },
   "docs/screenshots/03-budget.png": {
-    "mtime": 1793088597.2692761,
-    "seen": 1793089241.036444,
+    "mtime": 1797522050.7386968,
     "ast_hash": "6cae5957666c44803fb0e79e944b9f45",
     "semantic_hash": ""
   },
   "docs/screenshots/04-transactions.png": {
-    "mtime": 1793088597.270041,
-    "seen": 1793089241.0364466,
+    "mtime": 1797522050.7412071,
     "ast_hash": "cab081c6adf97ef9d54f69783738902e",
     "semantic_hash": ""
   },
   "docs/screenshots/05-receipt.png": {
-    "mtime": 1793088597.270041,
-    "seen": 1793089241.0364485,
+    "mtime": 1797522050.7432218,
     "ast_hash": "422b27a4c1b0092e74ff31272708df5d",
     "semantic_hash": ""
   },
   "docs/screenshots/06-trip.png": {
-    "mtime": 1793088597.2710412,
-    "seen": 1793089241.0364506,
+    "mtime": 1797522050.744932,
     "ast_hash": "5523ef21162f038efb34ac90943fbb3f",
     "semantic_hash": ""
   },
   "docs/screenshots/07-camera.png": {
-    "mtime": 1793088597.2710412,
-    "seen": 1793089241.0364523,
+    "mtime": 1797522050.746968,
     "ast_hash": "c0d3b60d666c79a57d92dd666bdf3670",
     "semantic_hash": ""
   },
   "docs/screenshots/08-widgets.png": {
-    "mtime": 1793088597.272041,
-    "seen": 1793089241.0364542,
+    "mtime": 1797522050.7489657,
     "ast_hash": "4f7d31a3d859ae744d32dc20d729590d",
     "semantic_hash": ""
   },
   "firebase.json": {
-    "mtime": 1793088597.272041,
-    "seen": 1793089241.0364056,
-    "ast_hash": "77740fa462f153ccb86697ffea58e70c",
-    "semantic_hash": "77740fa462f153ccb86697ffea58e70c"
+    "mtime": 1797522050.750473,
+    "ast_hash": "6d530ca005bc269645705bddfe55dfd9",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/data/Records.kt": {
-    "mtime": 1793088597.2645717,
-    "seen": 1793089241.0363448,
-    "ast_hash": "e7ef72dcbe3c920ff95163f574242cd8",
+    "mtime": 1797522050.6667182,
+    "ast_hash": "540d7d70de08eb65ccb8195902417d05",
     "semantic_hash": ""
   },
   "app/src/test/java/com/nyxulrix/budgeter/data/RecordsTest.kt": {
-    "mtime": 1793088597.2684188,
-    "seen": 1793089241.036398,
-    "ast_hash": "7301faa7abb2ac75f06045dea80e1222",
-    "semantic_hash": "7301faa7abb2ac75f06045dea80e1222"
+    "mtime": 1797522050.720244,
+    "ast_hash": "87f7df9a1bd9c43863294e835be783a7",
+    "semantic_hash": ""
   },
   "app/src/main/res/drawable-nodpi/app_icon.png": {
-    "mtime": 1793088597.2664263,
-    "seen": 1793089241.036423,
+    "mtime": 1797522050.688839,
     "ast_hash": "b52ae13262642528e9f7b559434d0c4b",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/core/DateMoney.kt": {
-    "mtime": 1794099713.86223,
-    "seen": 1794100047.9965272,
-    "ast_hash": "250d8caf95e8b914a6e127c2e726972c",
+    "mtime": 1797522050.655354,
+    "ast_hash": "7935981b54d5c5eda1ef16e8b3f097f8",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/date/DateClient.kt": {
-    "mtime": 1793499358.7363784,
-    "seen": 1793499981.3235393,
-    "ast_hash": "4432cc57f64c5f09f435ea161b29c073",
+    "mtime": 1797522050.6700647,
+    "ast_hash": "86793bbb3387bf4140e39184b3ea4842",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/DateScreen.kt": {
-    "mtime": 1794099889.8569272,
-    "seen": 1794100047.9965525,
-    "ast_hash": "8c77597e645b9213078ca52092bc5a33",
+    "mtime": 1797522050.67655,
+    "ast_hash": "9cbef32a61d19937b95b84a43f02f749",
     "semantic_hash": ""
   },
   "app/src/test/java/com/nyxulrix/budgeter/core/DateMoneyTest.kt": {
-    "mtime": 1794099713.8627362,
-    "seen": 1794100047.9965715,
-    "ast_hash": "60b771868ae5d4baaa0ee5a0e571e238",
+    "mtime": 1797522050.7176056,
+    "ast_hash": "3825d91ec2e76438d11d2f546b168e7d",
     "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ai/Food.kt": {
-    "mtime": 1793088597.264129,
-    "seen": 1793089241.0363135,
-    "ast_hash": "54aae158ea961022343a0bbc30aead9f",
-    "semantic_hash": "54aae158ea961022343a0bbc30aead9f"
+    "mtime": 1797522050.6531398,
+    "ast_hash": "1fa0b14db32961440364cb92ef7c8af6",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/core/Macros.kt": {
-    "mtime": 1793088597.2642894,
-    "seen": 1793089241.0363219,
-    "ast_hash": "613c960a5f28f063b1daba92f018adbc",
-    "semantic_hash": "613c960a5f28f063b1daba92f018adbc"
+    "mtime": 1797522050.656507,
+    "ast_hash": "956875d635533cb583475965f9ae1812",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/nyxulrix/budgeter/ui/MacrosScreen.kt": {
-    "mtime": 1793088597.2651916,
-    "seen": 1793089241.0363686,
-    "ast_hash": "b568abfbc043ee30f2fb4c4f4850f9a9",
+    "mtime": 1797550807.6146853,
+    "ast_hash": "ab569eddbe765bb51c8a53e03c7c6eb9",
     "semantic_hash": ""
   },
   "app/src/test/java/com/nyxulrix/budgeter/core/MacrosTest.kt": {
-    "mtime": 1793088597.2682865,
-    "seen": 1793089241.036394,
-    "ast_hash": "e3e50c97af35d77b1801674173623106",
+    "mtime": 1797522050.7186067,
+    "ast_hash": "b0041348d882e7a31024212ae9cf4efe",
     "semantic_hash": ""
   },
   "app/src/test/java/com/nyxulrix/budgeter/date/DateClientTest.kt": {
-    "mtime": 1793088597.2684188,
-    "seen": 1793089241.0363996,
-    "ast_hash": "3586c85885a46727f8eb0fb1d7df2257",
-    "semantic_hash": "3586c85885a46727f8eb0fb1d7df2257"
+    "mtime": 1797522050.7212894,
+    "ast_hash": "0d6bbb363e050b9b4b6331db2187fd2f",
+    "semantic_hash": ""
   },
   "app/src/test/java/com/nyxulrix/budgeter/ui/DateCoverTest.kt": {
-    "mtime": 1793499959.4196634,
-    "seen": 1793499981.3235729,
-    "ast_hash": "ce78b6455bd9969cf0e1a7d62a7426c1",
+    "mtime": 1797522050.7222917,
+    "ast_hash": "f1904ef2820a3b8aadcc53169ad85334",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/nyxulrix/budgeter/ui/AiKeyDialog.kt": {
+    "mtime": 1797551072.183189,
+    "ast_hash": "7e91c3fa0f932e2558aad991559edef6",
+    "semantic_hash": ""
+  },
+  "docs/media/android-01-home.png": {
+    "mtime": 1797551249.9422219,
+    "ast_hash": "227c9d60208bd0b5630ceb82a93b8cd2",
+    "semantic_hash": ""
+  },
+  "docs/media/android-02-home-scrolled.png": {
+    "mtime": 1797551250.4496808,
+    "ast_hash": "1f04a0e78c952bcd72dd09d0b5b37428",
+    "semantic_hash": ""
+  },
+  "docs/media/android-03-transactions.png": {
+    "mtime": 1797551250.945004,
+    "ast_hash": "b1b7d9da88ecdac43c4769c18758e110",
+    "semantic_hash": ""
+  },
+  "docs/media/android-04-budget.png": {
+    "mtime": 1797551251.522819,
+    "ast_hash": "b6bd6d1ce5d980d2875a45a7eb9e6a17",
+    "semantic_hash": ""
+  },
+  "docs/media/android-05-macros.png": {
+    "mtime": 1797551252.1226077,
+    "ast_hash": "9defa52430338294a4b0fe5bc8ab0f2c",
+    "semantic_hash": ""
+  },
+  "docs/media/android-06-profile.png": {
+    "mtime": 1797551252.7420585,
+    "ast_hash": "474afb0ad356e44eb060508c5762e986",
+    "semantic_hash": ""
+  },
+  "docs/media/android-07-ai-key-popup.png": {
+    "mtime": 1797551253.3717291,
+    "ast_hash": "27b969369abe08ba385bcccd479088a9",
+    "semantic_hash": ""
+  },
+  "docs/media/budgeter-android-demo.gif": {
+    "mtime": 1797551249.323367,
+    "ast_hash": "fc6a39e579435d3e2c014d6a81020217",
+    "semantic_hash": ""
+  },
+  "docs/media/budgeter-android-demo.mp4": {
+    "mtime": 1797551247.410155,
+    "ast_hash": "5f803942b7320af69d39e745628b6e32",
+    "semantic_hash": ""
+  },
+  "docs/reference.md": {
+    "mtime": 1797560518.4438913,
+    "ast_hash": "dc34f8eb99039447706de4652d29bf40",
+    "semantic_hash": ""
+  },
+  "docs/troubleshooting.md": {
+    "mtime": 1797560518.3782537,
+    "ast_hash": "87b2e87ccfcd06ad34323f0d8aa9843a",
+    "semantic_hash": ""
+  },
+  "docs/tutorials.md": {
+    "mtime": 1797560518.186826,
+    "ast_hash": "608f256d41739dd13e5a41f704845dd9",
     "semantic_hash": ""
   }
 }
