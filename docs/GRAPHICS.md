@@ -5,6 +5,8 @@ Drop finished PNGs into `app/src/main/res/drawable-nodpi/` with the file name sh
 
 Palette to stay inside: orange `#F4512A`, bright orange `#FF4B16`, cream `#E7D6AD`, light cream `#F1E4C6`, navy `#10172F`, brown `#2B1D12`, blue `#2459A6`, green `#4A9A78`, red `#C93721`, highlight `#FFF4DC`.
 
+This list was written for the first version. Groups, the Shared tab and two of the four planned widgets no longer exist, so some rows below have no use in the current app.
+
 Status key: **CC0** = royalty-free placeholder from `CREDITS.md`. **Code** = drawn in code as a placeholder. **Needed** = nothing yet.
 
 ## 1. Identity

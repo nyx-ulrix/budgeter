@@ -3,7 +3,9 @@
 Android budget planner from `Budget_Planner_App_PRD.md`, skinned with the Nostelika pixel-art brief.
 This file records every decision that differs from or adds to those two briefs. Where it is silent, the briefs apply.
 
-Status: v1.9.2 released 2026-10-23 (web app deployed the same day). Sections 12 and 14 override earlier sections where they differ.
+Status: v1.19.0, released 2026-12-18.
+
+**How to read this file.** It is a design log, not a description of the current app. Sections 1 to 11 are the original plan. Later sections record what each version changed, and they override earlier ones. The main reversals: the AI may now read the receipt photo (section 12 onwards), sync is two-way (section 13), groups were removed, and the tabs are Home, Txns, Budget, Macros and Profile. For how the app works today, see [docs/architecture.md](docs/architecture.md) and [docs/decisions.md](docs/decisions.md).
 
 ---
 
@@ -14,7 +16,7 @@ Status: v1.9.2 released 2026-10-23 (web app deployed the same day). Sections 12 
 | Stack | Kotlin + Jetpack Compose, single `:app` module, no backend | User |
 | Scope | Everything in the PRD, plus trips and AI receipt parsing | User |
 | Test device | Physical phone over USB | User |
-| Repo | Private GitHub repo `budgeter` | User |
+| Repo | GitHub repo `budgeter` (private at first, now public) | User |
 | OCR | On-device ML Kit Text Recognition (bundled model, works offline) | User |
 | AI | Never sees images. Only receives raw OCR text and returns structured JSON | User |
 | AI providers | Claude, Gemini, OpenAI, Perplexity, DeepSeek, OpenRouter, custom. Several stored at once; user picks the active one | User |
@@ -56,7 +58,7 @@ app/src/main/java/com/nyxulrix/budgeter/
 - **No DI framework.** One `App` object holds the store.
 - **No HTTP library.** `HttpURLConnection` plus kotlinx.serialization cover Sheets and AI REST calls.
 - **Secrets** (AI keys) are encrypted with an Android Keystore AES key and stored in SharedPreferences.
-- **Toolchain:** Gradle 8.14.3, Android Gradle Plugin 8.13, Kotlin 2.2.20, compile/target SDK 36, min SDK 26. These are already cached on this PC.
+- **Toolchain:** Gradle 8.14.3, Android Gradle Plugin 8.13, Kotlin 2.2.20, compile/target SDK 36, min SDK 26.
 
 ---
 
@@ -209,7 +211,7 @@ Each widget has a tiny layout (one big number, one line) used below about 150×6
 
 ## 10. Milestones
 
-Each ends with a working build. After M9, one Fable audit of the whole app, then fix what it finds.
+Each ends with a working build. After M9, one audit of the whole app, then fix what it finds.
 
 | # | Milestone |
 |---|---|
@@ -261,7 +263,7 @@ The web app ([budgeter-web](https://github.com/nyx-ulrix/budgeter-web), React Na
 |---|---|
 | AI speed (1.9.1) | Gemini calls send `reasoning_effort: "low"` (`Ai.kt` / `ai.ts` `chat()`). Gemini 3.x Flash thinks at length by default, which made a receipt take many seconds; reading one needs little. Default model stays `gemini-3.8-flash` (free tier; paid price doubles 2027-01-01); `gemini-3.5-flash-lite` is the faster, cheaper fallback. A saved provider keeps its own model: change it in Profile → AI. |
 | Date overspend (1.9.2) | A date expense that takes the shared fund below zero is covered by whoever saved it: a `topup` "Over budget: <name>" goes to the fund and the same amount becomes their own expense (note "Date budget overspend"). Only the part that expense overdraws counts (`overdrawn(left, amount, old)` in `DateMoney.kt` / `date/money.ts`), so a fund already short through someone else's spending isn't charged to me, and re-saving a covered expense charges nothing. To cover an older shortfall, open that expense and Save once. |
-| Money audit (1.9.2) | Fable audit, fixes on Opus, both apps. Web AI amounts go through `toMinor` (exact, no thousands guess; 0.675 was read as 675). Old DateBudget `base` is one top-up on the budget's first day, not today (it counted again every month). Editing a "Buy now" expense below its reservation frees the extra (`withTxn` / `saveTxn`). Android currency decimals use the same fixed table as the web, not the phone's ICU. Date amounts are rounded, not truncated, on both. Android: rates shown as plain decimals, infinite rates refused. Web: a 29 Feb receipt date clamps like java.time; no split on date expenses. |
+| Money audit (1.9.2) | Both apps. Web AI amounts go through `toMinor` (exact, no thousands guess; 0.675 was read as 675). Old DateBudget `base` is one top-up on the budget's first day, not today (it counted again every month). Editing a "Buy now" expense below its reservation frees the extra (`withTxn` / `saveTxn`). Android currency decimals use the same fixed table as the web, not the phone's ICU. Date amounts are rounded, not truncated, on both. Android: rates shown as plain decimals, infinite rates refused. Web: a 29 Feb receipt date clamps like java.time; no split on date expenses. |
 
 ## 15. Past months savings (v1.10.0, 2026-10-27)
 
@@ -276,7 +278,7 @@ The web app ([budgeter-web](https://github.com/nyx-ulrix/budgeter-web), React Na
 | Area | Now |
 |---|---|
 | Bank balance | Home → This month ends with "In the bank", hidden (••••••) every time Home opens until Show is tapped. Set it once with the balance the bank shows at the end of a day; `bankBalance()` (`Ledger.kt` / `ledger.ts`) then adds income (on each later period's first day), extra money and fixed costs (on the day added, else the period's first day), and takes off each later expense's `cashOut`: the whole bill if I paid, less shares already paid back; my share once I've paid back whoever paid; trips and planned purchases included. Set-asides (savings, reservations, trip funds) stay in the bank. Date expenses are paid from the "Date budget (my share)" fixed cost, plus any overspend charged to me. Stored as `setup.bank {amount, date}`, so it syncs with the setup record; both apps must know the field or they drop it when they save setup. |
-| Date overspend by month (fix) | The charge for a date expense that overdraws the fund was worked out against the fund's all-time balance, which still counted earlier months' leftovers, while the fund (and the warning) is per month and months don't carry over. So it charged too little (a 70 dinner was charged 13 when that month's fund was shorter). Now `dateCover()` (`ui/DateScreen.kt` / `screens/DateScreen.tsx`) uses the expense's own month; an edited expense's old amount only counts if it was in that month. Expenses saved before the fix: open the expense and Save once, and the rest is charged. |
+| Date overspend by month (fix) | The charge for a date expense that overdraws the fund was worked out against the fund's all-time balance, which still counted earlier months' leftovers, while the fund (and the warning) is per month and months don't carry over. So it charged too little. Now `dateCover()` (`ui/DateScreen.kt` / `screens/DateScreen.tsx`) uses the expense's own month; an edited expense's old amount only counts if it was in that month. Expenses saved before the fix: open the expense and Save once, and the rest is charged. |
 
 ## 17. Bank balance from before Budgeter (v1.12.0, 2026-11-01)
 
@@ -292,7 +294,7 @@ The web app ([budgeter-web](https://github.com/nyx-ulrix/budgeter-web), React Na
 | Save once | The Save button shows "Saving…" and ignores taps while a date expense saves over the network. |
 | History | Txns shows each date expense once: its charge ("SGD x over, from your budget") is on its row; the charge and the cover top-up aren't listed separately while the date budget is loaded. |
 | Fixed costs total | The Fixed costs and Extra money folds show the month's total in the title and under the list. |
-| Audit (Fable 5.1) | Both apps give the same numbers on the real data. Fixed from it: lowering, moving, renaming or moving out a date expense left old top-ups and charges. Open design questions: the bank deducts the "my share" fixed cost plus charges, but if I pay every date and my partner's share doesn't reach my bank, the real outflow is the full date spending; the opening date top-up counts as money in. Carried-over fixed costs land on the period's first day (`planFor` drops `added`), so the bank check matches once that month's bills have cleared. |
+| Audit | Both apps give the same numbers on the same data. Fixed from it: lowering, moving, renaming or moving out a date expense left old top-ups and charges. Carried-over fixed costs land on the period's first day (`planFor` drops `added`), so the bank check matches once that month's bills have cleared. |
 
 ## 19. Savings in the bank, saved this month, daily amounts (v1.14.0, 2026-11-08)
 
@@ -301,7 +303,7 @@ The web app ([budgeter-web](https://github.com/nyx-ulrix/budgeter-web), React Na
 | Savings in the bank | Home → "In the bank" has a "Savings in it" line under it, hidden with the balance: `bankSavings()` = the starting balance + what every finished month saved (`savedToDate`). The rest of the balance is this month's money and what's set aside. |
 | Saved this month | Budget → Spendable.exe shows "Saved this month" (a finished month) or "Saved so far" (this month: what it saves if nothing more is spent) next to the spendable figure: `monthSaved`. On a phone it wraps under it. |
 | Daily amounts | Spendable.exe: a finished month shows what it spent a day on average (`dailyAverage`: budget spending ÷ the month's days); this month shows what can be spent a day for the days left, today included (`perDayLeft`: spendable − spent, ÷ days left). Past months rows show each month's average a day. Both round down to whole cents, the same on both apps. |
-| Taste audit (UI) | design-taste-frontend app-screen checks, kept to the app's pixel style. Fixed: a fold's total now closes its list (above the add row); a finished month says "Spent", not "Spent so far"; the bank note on Home is one short line. |
+| Screen audit | Kept to the app's pixel style. Fixed: a fold's total now closes its list (above the add row); a finished month says "Spent", not "Spent so far"; the bank note on Home is one short line. |
 
 ## 20. Fixed costs ticked as deducted, date expenses in the bank (v1.15.0, 2026-11-08)
 
