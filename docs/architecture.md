@@ -4,7 +4,7 @@ How Budgeter is put together, how data moves, and which outside services it uses
 
 ## The whole system
 
-Three front ends share two kinds of data. Each person's own budget lives in their device and their own Google Sheet; the date budget shared by a couple lives in Budgeter's Firebase project. There is no Budgeter server.
+Two front ends share two kinds of data. Each person's own budget lives in their device and their own Google Sheet; the date budget shared by a couple lives in Budgeter's Firebase project. There is no Budgeter server.
 
 ```mermaid
 flowchart LR
@@ -16,7 +16,6 @@ flowchart LR
     subgraph Apps["Front ends"]
         android["Budgeter Android<br/>Kotlin · Jetpack Compose<br/>3 home-screen widgets"]
         web["Budgeter Web<br/>React Native for Web (Expo)<br/>app.budgeter.liewjiaen.com"]
-        dbsite["DateBudget site<br/>React + Vite<br/>datebudget.liewjiaen.com"]
     end
 
     subgraph Google["Your Google account"]
@@ -34,11 +33,11 @@ flowchart LR
     gh["GitHub Releases<br/>signed APKs + update check"]
 
     me --> android & web
-    partner --> android & web & dbsite
+    partner --> android & web
     android <-->|"two-way sync (Drive/Sheets API)"| sheet
     web <-->|"two-way sync (Drive/Sheets API)"| sheet
-    android & web & dbsite -->|"one Google login"| auth
-    android & web & dbsite <-->|"date budget (Firestore REST / SDK)"| fs
+    android & web -->|"one Google login"| auth
+    android & web <-->|"date budget (Firestore REST)"| fs
     android & web -->|"receipt photo, food names"| ai
     android & web -->|"currency codes only"| fx
     android -->|"check + download updates"| gh
@@ -153,7 +152,7 @@ flowchart TD
 
 ### Date budget (shared with a partner)
 
-One Google login: the phone signs in quietly with the account it already used (and on Connect Google), the web reuses its Google Sheets token, and the DateBudget site uses Google's sign-in button. All three then read and write the same Firestore documents with the same rules.
+One Google login: the phone signs in quietly with the account it already used (and on Connect Google), and the web reuses its Google Sheets token. Both then read and write the same Firestore documents with the same rules.
 
 ```mermaid
 sequenceDiagram
@@ -202,18 +201,17 @@ flowchart TD
 | Budget, expenses, trips, meals | `files/state.json` in the app's private storage | Only to the user's own Google Sheet, if sync is on |
 | AI keys and the date-budget session | Encrypted with an Android Keystore AES key | A key goes only to its own provider |
 | Receipt photo | App cache while it is read, then deleted | Only to the AI provider the user set up |
-| Shared date budget | Firestore, `budgets/{code}` and `budgets/{code}/tx/{id}` | Yes; it is shared with the other member. Access rules are in the private DateBudget repository |
+| Shared date budget | Firestore, `budgets/{code}` and `budgets/{code}/tx/{id}` | Yes; it is shared with the other member. Access rules are set in the Firebase project, not in this repository |
 
 ## Outside services
 
 | Platform | What it's for | Where |
 |---|---|---|
-| **GitHub** | Code, issues, release builds and APK downloads | [nyx-ulrix/budgeter](https://github.com/nyx-ulrix/budgeter) (Android app + website in `docs/`), [nyx-ulrix/budgeter-web](https://github.com/nyx-ulrix/budgeter-web) (web app), nyx-ulrix/DateBudget (private, DateBudget site). Actions: `.github/workflows/release.yml`. Repository secrets: `BUDGETER_KEYSTORE_B64`, `BUDGETER_KEYSTORE_PASSWORD`, `FIREBASE_API_KEY`. |
-| **Firebase project `budgeter-510810`** | Hosting for the website and web app; Firestore and Auth for the shared date budget | [Firebase console](https://console.firebase.google.com/project/budgeter-510810). Hosting sites: default → budgeter.liewjiaen.com (`docs/`), `budgeter-app` → app.budgeter.liewjiaen.com. Firestore `(default)` in asia-southeast1, rules from the DateBudget repo's `firestore.rules`. Auth: Google provider; authorized domains include both sites and datebudget.liewjiaen.com. Apps: "Budgeter" web + Android (package `com.nyxulrix.budgeter`, release SHA-1 registered). |
-| **Google Cloud (same project)** | Google sign-in and API keys | [Credentials](https://console.cloud.google.com/apis/credentials?project=budgeter-510810). OAuth clients: "Budgeter Web" (origins app.budgeter.liewjiaen.com, datebudget.liewjiaen.com, localhost:8081) and the Android client for Sheets. API keys: "Browser key (auto created by Firebase)" for the web and DateBudget site, "Android key (auto created by Firebase)" for the phone, each restricted to its apps and to Auth/Firestore. Enabled APIs: Drive, Sheets, Firestore, Identity Toolkit, Firebase Rules, API Keys. No billing account. |
+| **GitHub** | Code, issues, release builds and APK downloads | [nyx-ulrix/budgeter](https://github.com/nyx-ulrix/budgeter) (Android app + website in `docs/`), [nyx-ulrix/budgeter-web](https://github.com/nyx-ulrix/budgeter-web) (web app). Actions: `.github/workflows/release.yml`. Repository secrets: `BUDGETER_KEYSTORE_B64`, `BUDGETER_KEYSTORE_PASSWORD`, `FIREBASE_API_KEY`. |
+| **Firebase project `budgeter-510810`** | Hosting for the website and web app; Firestore and Auth for the shared date budget | [Firebase console](https://console.firebase.google.com/project/budgeter-510810). Hosting sites: default → budgeter.liewjiaen.com (`docs/`), `budgeter-app` → app.budgeter.liewjiaen.com. Firestore `(default)` in asia-southeast1; its rules are edited in the console. Auth: Google provider; authorized domains include both sites. Apps: "Budgeter" web + Android (package `com.nyxulrix.budgeter`, release SHA-1 registered). |
+| **Google Cloud (same project)** | Google sign-in and API keys | [Credentials](https://console.cloud.google.com/apis/credentials?project=budgeter-510810). OAuth clients: "Budgeter Web" (origins app.budgeter.liewjiaen.com, localhost:8081) and the Android client for Sheets. API keys: "Browser key (auto created by Firebase)" for the web app, "Android key (auto created by Firebase)" for the phone, each restricted to its apps and to Auth/Firestore. Enabled APIs: Drive, Sheets, Firestore, Identity Toolkit, Firebase Rules, API Keys. No billing account. |
 | **Google Drive / Sheets (each user's own)** | Each person's budget, synced between their phone and browser | The user's Drive: one spreadsheet named "Budgeter" (scope `drive.file`, so the apps only see files they made). |
-| **Firebase project `datebudget`** | Hosting for the DateBudget site; the old date budget database, kept as a backup | [Firebase console](https://console.firebase.google.com/project/datebudget). Hosting → datebudget.liewjiaen.com. Its data now lives in `budgeter-510810`. |
-| **Cloudflare** | DNS for liewjiaen.com | CNAME records (DNS only, not proxied) for budgeter, app.budgeter and datebudget pointing at Firebase Hosting. |
+| **Cloudflare** | DNS for liewjiaen.com | CNAME records (DNS only, not proxied) for budgeter and app.budgeter pointing at Firebase Hosting. |
 | **AI providers** (optional, user's own key) | Reading receipt photos; macros look up and fill | Gemini, OpenRouter, Anthropic, OpenAI, DeepSeek or Perplexity, set in Profile → AI. Keys are encrypted on the device (Android Keystore / browser WebCrypto) and never synced. |
 | **open.er-api.com** | Daily exchange rates for spending abroad | Free, no key; only currency codes are sent. |
-| **Developer machine** | Building and publishing | Android Studio (its JDK in `jbr/`), Android SDK, Node.js (web app and DateBudget site), Firebase CLI, GitHub CLI. Not in git: `keystore.properties` + the release key in `%USERPROFILE%\.android\`, `BudgeterWeb/.env.local` and `DateBudget/.env.local` (the Firebase web key). |
+| **Developer machine** | Building and publishing | Android Studio (its JDK in `jbr/`), Android SDK, Node.js (web app), Firebase CLI, GitHub CLI. Not in git: `keystore.properties` + the release key in `%USERPROFILE%\.android\`, the web app's `.env.local` (the Firebase web key). |

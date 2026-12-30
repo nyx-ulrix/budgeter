@@ -67,9 +67,9 @@ The main technical choices in Budgeter for Android, written up on 24 December 20
 
 **13 October 2026, moved 17 October 2026 (version 1.9.0)**
 
-- **Context.** The date budget is shared by two people with different Google accounts, so one person's spreadsheet does not fit. It already existed as the separate DateBudget site.
+- **Context.** The date budget is shared by two people with different Google accounts, so one person's spreadsheet does not fit. It already existed as a separate web app, retired in December 2026.
 - **Decision.** Budgeter reads and writes the same Firestore documents over REST. On 17 October the data moved into Budgeter's own Firebase project, so one Google login covers both.
-- **Trade-off.** Phone, web and site show the same fund. This is the one part of a user's data held in the project's Firebase and not in their own account. The access rules are kept in the private DateBudget repository, so they cannot be reviewed here.
+- **Trade-off.** Phone and web show the same fund. This is the one part of a user's data held in the project's Firebase and not in their own account. The access rules are set in the Firebase project, so they cannot be reviewed here.
 
 ## ADR 8: Use few libraries
 

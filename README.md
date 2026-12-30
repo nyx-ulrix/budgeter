@@ -83,7 +83,7 @@ More screens:
 
 ## System diagram
 
-Three front ends share two kinds of data. Each person's own budget lives on their device and in their own Google Sheet; the date budget shared by a couple lives in Budgeter's Firebase project. There is no Budgeter server.
+Two front ends share two kinds of data. Each person's own budget lives on their device and in their own Google Sheet; the date budget shared by a couple lives in Budgeter's Firebase project. There is no Budgeter server.
 
 ```mermaid
 flowchart LR
@@ -95,7 +95,6 @@ flowchart LR
     subgraph Apps["Front ends"]
         android["Budgeter Android<br/>Kotlin · Jetpack Compose<br/>3 home-screen widgets"]
         web["Budgeter Web<br/>React Native for Web (Expo)<br/>app.budgeter.liewjiaen.com"]
-        dbsite["DateBudget site<br/>React + Vite<br/>datebudget.liewjiaen.com"]
     end
 
     subgraph Google["Your Google account"]
@@ -113,11 +112,11 @@ flowchart LR
     gh["GitHub Releases<br/>signed APKs + update check"]
 
     me --> android & web
-    partner --> android & web & dbsite
+    partner --> android & web
     android <-->|"two-way sync (Drive/Sheets API)"| sheet
     web <-->|"two-way sync (Drive/Sheets API)"| sheet
-    android & web & dbsite -->|"one Google login"| auth
-    android & web & dbsite <-->|"date budget (Firestore REST / SDK)"| fs
+    android & web -->|"one Google login"| auth
+    android & web <-->|"date budget (Firestore REST)"| fs
     android & web -->|"receipt photo, food names"| ai
     android & web -->|"currency codes only"| fx
     android -->|"check + download updates"| gh
